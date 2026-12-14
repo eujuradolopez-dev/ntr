@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161315">
+  <meta name="description" content="Sigue cada partido del Sevilla FC, consulta la plantilla y participa en la Porra de Nervión.">
+  <title>Nunca Te Rindas · Sevilla FC</title>
+  <link rel="icon" href="assets/original-3.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><span class="badge" aria-hidden="true">NTR</span><span>Nunca Te <b>Rindas</b></span></a>
+      <nav aria-label="Principal">
+        <a href="#inicio">Inicio</a><a href="#calendario">Calendario</a><a href="#plantilla">Plantilla</a>
+        <a href="#porra">Porra</a><a href="#archivo">Archivo</a><a href="#mi-sevilla">Mi Sevilla</a>
+      </nav>
+      <button class="icon" id="sound" type="button" aria-label="Activar sonido de las celebraciones" aria-pressed="false">♪</button>
+    </div>
+  </header>
+  <main class="wrap" id="contenido">
+    <section id="inicio" class="view">
+      <div class="hero">
+        <div class="hero-copy"><h1>Nunca Te <em>Rindas</em></h1><p>El Sevilla, partido a partido.</p></div>
+        <img class="crest" src="assets/original-3.png" alt="Escudo del Sevilla FC" width="145" height="145">
+      </div>
+      <div class="start-grid">
+        <section class="panel match-panel" aria-label="Modo Partido"><div id="match-home"><p>Cargando partidos…</p></div></section>
+        <aside class="panel news"><h2>Actualidad</h2><a href="https://sevillafc.es/" target="_blank" rel="noopener">Noticias del Sevilla FC ↗</a><a href="https://news.google.com/search?q=Sevilla%20FC&amp;hl=es&amp;gl=ES&amp;ceid=ES%3Aes" target="_blank" rel="noopener">Más titulares ↗</a><h2>Zona de juegos</h2><button class="button secondary" id="open-quiz">Reto Sevillista</button></aside>
+      </div>
+      <div id="home-archive"></div>
+    </section>
+    <section id="calendario" class="view" hidden>
+      <h1>Calendario</h1>
+      <div class="toolbar"><label for="competition">Competición</label> <select id="competition"><option value="">Todas</option></select></div>
+      <div class="start-grid calendar-grid"><div><section class="panel"><h2>Próximos partidos</h2><div id="upcoming"></div></section><section class="panel"><h2>Últimos resultados</h2><div id="results"></div></section></div>
+      <section class="panel" aria-labelledby="standings-title"><h2 id="standings-title">Clasificación · LaLiga</h2><div id="standings"></div></section></div>
+    </section>
+    <section id="plantilla" class="view" hidden>
+      <h1>Plantilla</h1><p class="muted" id="roster-status">Cargando plantilla oficial…</p><div id="roster"></div>
+    </section>
+    <section id="porra" class="view" hidden>
+      <h1>Porra de Nervión</h1>
+      <p>Pronostica el resultado y quién marcará el primer gol del Sevilla.</p>
+      <div id="predictions"></div>
+    </section>
+    <section id="archivo" class="view" hidden>
+      <h1>Archivo de Nervión</h1><div id="archive-list"></div>
+    </section>
+    <section id="mi-sevilla" class="view" hidden>
+      <h1>Mi Sevilla</h1><div id="profile"></div>
+      <section class="panel"><h2>Preferencias</h2><form id="preferences" class="settings">
+        <label>Jugador favorito <select id="favorite"><option value="">Elige un jugador</option></select></label>
+        <a id="favorite-link" href="#plantilla" hidden>Ver ficha oficial ↗</a>
+        <label><input id="sound-setting" type="checkbox"> Sonido en las celebraciones</label>
+        <label><input id="motion-setting" type="checkbox"> Reducir movimiento</label>
+        <fieldset><legend>Avisos mientras la web está abierta</legend><label><input type="checkbox" name="lineup"> Alineación</label><label><input type="checkbox" name="kickoff"> Inicio del partido</label><label><input type="checkbox" name="result"> Resultado final</label></fieldset>
+      </form><p id="preference-status" class="muted" role="status"></p></section>
+      <div id="history"></div>
+    </section>
+    <section id="partido" class="view" hidden><a class="back" href="#calendario">← Calendario</a><div id="detail"></div></section>
+    <section id="historia" class="view" hidden><a class="back" href="#archivo">← Archivo de Nervión</a><article class="panel long-read" id="story"></article></section>
+  </main>
+  <footer class="wrap footer"><strong>Nunca Te Rindas</strong><span>Proyecto independiente de la afición del Sevilla FC.</span><a href="https://sevillafc.es/" target="_blank" rel="noopener">Web oficial del club ↗</a></footer>
+  <dialog id="goal" class="goal" aria-labelledby="goal-title">
+    <canvas id="goal-canvas" aria-hidden="true"></canvas>
+    <div class="goal-copy"><strong id="goal-title"></strong><span id="goal-score"></span></div>
+    <form method="dialog"><button class="button secondary" aria-label="Cerrar celebración">Cerrar ×</button></form>
+  </dialog>
+  <dialog id="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">Reto Sevillista</h2><p id="question"></p><div id="answers"></div><p id="quiz-status" role="status"></p><button class="button" id="next-question" hidden>Siguiente</button><form method="dialog"><button class="button secondary">Cerrar</button></form></dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <script type="module" src="assets/site.mjs"></script>
+</body>
+</html>
