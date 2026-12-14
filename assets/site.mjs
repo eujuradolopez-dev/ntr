@@ -1,6 +1,7 @@
 import { TEAM, OFFICIAL, asDate, loadMatch, loadSchedule, loadStandings, fetchJSON } from "./data.mjs";
 import { archive } from "./archive.mjs";
 import { celebrate, unlockSound } from "./goal.mjs";
+import { renderCareer } from "./career.mjs";
 
 const $ = selector => document.querySelector(selector);
 const root = new URL("../",import.meta.url);
@@ -346,7 +347,7 @@ function renderProfile() {
 }
 function syncRoute() {
   const [hash, id=""]=location.hash.replace(/^#/,"").split("/");
-  const routes=["inicio","calendario","plantilla","porra","archivo","mi-sevilla","partido","historia"];
+  const routes=["inicio","calendario","plantilla","porra","archivo","mi-sevilla","partido","historia","carrera"];
   const page=routes.includes(hash) ? hash : hash==="partidos" ? "calendario" : "inicio";
   state.route=[page,id];
   document.querySelectorAll(".view").forEach(section=>{section.hidden=section.id!==page;});
@@ -363,6 +364,9 @@ function syncRoute() {
   }
   if(page==="mi-sevilla"){fillPreferences();renderProfile();}
   if(page==="historia")renderStory(id);
+  if(page==="carrera")renderCareer(result => celebrate({
+    ...result, audible:settings.sound, reduced:settings.reduced || matchMedia("(prefers-reduced-motion: reduce)").matches
+  }));
 }
 window.addEventListener("hashchange",()=>{syncRoute();window.scrollTo(0,0);});
 document.addEventListener("click",event=>{

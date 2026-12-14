@@ -2,6 +2,8 @@
 
 Web independiente de la afición del Sevilla FC. Incluye Modo Partido, Calendario, Plantilla, Porra de Nervión, Archivo y Mi Sevilla.
 
+En **Modo Carrera** puedes crear un futbolista, entrenarlo y jugar o simular una Liga de 14 jornadas y una Copa de 8 equipos. El progreso se guarda por navegador y funciona también en alojamiento estático.
+
 ## Ejecutar la web completa
 
 Requiere Node.js 24 o superior. Desde la raíz del repositorio:

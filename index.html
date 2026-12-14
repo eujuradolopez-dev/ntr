@@ -8,6 +8,7 @@
   <title>Nunca Te Rindas · Sevilla FC</title>
   <link rel="icon" href="assets/original-3.png">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/career.css">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -16,7 +17,7 @@
       <a class="brand" href="#inicio"><img src="assets/original-3.png" width="31" height="37" alt=""><span>Nunca Te Rindas</span></a>
       <nav aria-label="Principal">
         <a href="#inicio">Inicio</a><a href="#calendario">Calendario</a><a href="#plantilla">Plantilla</a>
-        <a href="#porra">Porra</a><a href="#archivo">Archivo</a><a href="#mi-sevilla">Mi Sevilla</a>
+        <a href="#carrera">Carrera</a><a href="#porra">Porra</a><a href="#archivo">Archivo</a><a href="#mi-sevilla">Mi Sevilla</a>
       </nav>
       <button class="icon" id="sound" type="button" aria-label="Activar sonido de las celebraciones" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M15.5 9a4 4 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6"/></svg>
@@ -32,6 +33,7 @@
         <section class="panel match-panel" aria-label="Modo Partido"><div id="match-home"><h2>Modo Partido</h2><p>Cargando partidos…</p></div></section>
         <div id="home-archive"></div>
       </div>
+      <aside class="career-promo"><div><h2>Modo Carrera</h2><p>Crea a tu futbolista del Sevilla y juega por la Liga y la Copa.</p></div><a class="button" href="#carrera">Jugar Modo Carrera <span class="arrow forward" aria-hidden="true"></span></a></aside>
       <aside class="home-shortcuts" aria-label="Actualidad y juegos">
         <a href="https://sevillafc.es/" target="_blank" rel="noopener"><span><strong>Noticias del Sevilla FC</strong><small>Convocatorias, comunicados y crónicas</small></span><span class="arrow" aria-hidden="true"></span></a>
         <a href="https://news.google.com/search?q=Sevilla%20FC&amp;hl=es&amp;gl=ES&amp;ceid=ES%3Aes" target="_blank" rel="noopener"><span><strong>Más titulares</strong><small>Actualidad sevillista en la prensa</small></span><span class="arrow" aria-hidden="true"></span></a>
@@ -46,6 +48,10 @@
     </section>
     <section id="plantilla" class="view" hidden>
       <h1>Plantilla</h1><p class="muted" id="roster-status">Cargando plantilla oficial…</p><div id="roster"></div>
+    </section>
+    <section id="carrera" class="view" hidden>
+      <h1>Modo Carrera</h1>
+      <p class="career-feedback" id="career-feedback" role="status"></p><div id="career-content"></div>
     </section>
     <section id="porra" class="view" hidden>
       <h1>Porra de Nervión</h1>

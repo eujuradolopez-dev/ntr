@@ -1,0 +1,52 @@
+.career-promo { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; padding: 18px 22px; background: #e9dfd0; border-left: 4px solid var(--red); }
+.career-promo p { margin: 0; color: var(--muted); }
+.career-promo .button { flex-shrink: 0; gap: 5px; }
+.career-feedback:empty { display: none; }
+.career-feedback { font-size: .9rem; color: var(--red-dark); }
+.career-cover { display: flex; min-height: 250px; align-items: center; justify-content: space-between; gap: 15px; padding: clamp(18px, 5vw, 50px); margin-bottom: 16px; color: #fff5ec; background: linear-gradient(90deg, #21090bea 0%, #390b0c9e 60%, #330a1020), url(original-2.webp) center 49% / cover; }
+.career-cover h2 { font-size: clamp(2.05rem, 6vw, 5.25rem); line-height: 1; }
+.career-cover p { max-width: 43ch; margin-bottom: 0; }
+.career-cover img { width: clamp(42px, 10vw, 90px); height: auto; }
+.career-create .meta { margin: 14px 0 0; }
+.career-grid, .career-competitions { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.6fr); gap: 16px; align-items: start; }
+.career-competitions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.career-player { overflow: hidden; margin-bottom: 16px; border: 1px solid var(--line); background: var(--white); }
+.career-shirt { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; min-height: 168px; padding: 20px; color: #fff6ec; background: repeating-linear-gradient(120deg, #ffffff00 0 29px, #ffffff13 30px 31px, #ffffff00 32px 48px), #8a1023; }
+.career-shirt h2 { font-size: clamp(1.55rem, 3.35vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
+.career-shirt p { margin-bottom: 5px; font-size: .88rem; }
+.career-shirt strong, .career-score strong, .career-totals dd { font-family: var(--display); font-weight: 400; font-variant-numeric: tabular-nums; }
+.career-shirt strong { font-size: clamp(3rem, 8vw, 6rem); line-height: .9; color: #ffd2bb; }
+.career-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 13px 10px; }
+.career-totals div { text-align: center; }
+.career-totals div + div { border-left: 1px solid var(--line); }
+.career-totals dt { color: var(--muted); font-size: .72rem; overflow-wrap: anywhere; }
+.career-totals dd { margin: 4px 0 0; color: var(--red-dark); font-size: 1.65rem; line-height: 1; }
+.career-skills { padding: 12px 17px 9px; border-top: 1px solid var(--line); }
+.career-skills > div { display: grid; grid-template-columns: 67px 1fr 2ch; align-items: center; gap: 9px; margin-bottom: 7px; font-size: .86rem; }
+.career-skills meter { width: 100%; accent-color: var(--red); }
+.career-skills p { font-size: .77rem; }
+.career-match, .career-result { border-top: 3px solid var(--red); }
+.career-score { display: grid; grid-template-columns: minmax(0,1fr) max-content minmax(0,1fr); align-items: center; gap: clamp(7px, 2vw, 19px); margin: 18px 0 9px; padding: 15px 8px; text-align: center; background: #f0e8db; }
+.career-score span { font-weight: 750; font-size: clamp(.87rem,2vw,1.12rem); line-height: 1.15; overflow-wrap: anywhere; }
+.career-score strong { font-size: clamp(1.8rem, 5vw, 3.1rem); line-height: 1; }
+.career-clock { margin: 0 0 13px; text-align: center; color: var(--muted); font-size: .86rem; }
+.career-training, .career-result details { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 9px; }
+.career-training p { margin-top: 7px; font-size: .84rem; }
+.career-training summary, .career-result summary, .career-history summary { cursor: pointer; font-weight: 700; }
+.career-feed { margin-top: 12px; }
+.career-feed li { display: flex; gap: 8px; font-size: .88rem; }
+.career-event-goal, .career-own, .career-won { color: var(--red-dark); font-weight: 750; }
+.career-minute { align-self: start; min-width: 3ch; color: var(--muted); font-variant-numeric: tabular-nums; }
+.career-cup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.career-cup > div { border-top: 2px solid var(--line); padding: 8px 0 0; }
+.career-cup p { font-size: .85rem; }
+@media (max-width: 750px) {
+  .career-grid, .career-competitions { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .career-promo { align-items: start; flex-direction: column; padding: 14px; }
+}
+@media (max-width: 360px) {
+  .career-cup { grid-template-columns: minmax(0,1fr); }
+}
+.career-skills meter::-webkit-meter-bar { height: 7px; border: 0; border-radius: 0; background: #e6ddd0; }
+.career-skills meter::-webkit-meter-optimum-value { background: var(--red); }
+.career-skills meter::-moz-meter-bar { background: var(--red); }
