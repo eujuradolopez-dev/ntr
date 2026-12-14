@@ -7,6 +7,15 @@ const root = new URL("../",import.meta.url);
 const asset = path => new URL(path,import.meta.url).href;
 const escape = value => String(value ?? "").replace(/[&<>"']/g,char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[char]));
 const safeUrl = url => /^https:\/\//.test(url ?? "") ? escape(url) : "";
+const arrow = '<span class="arrow" aria-hidden="true"></span>';
+for (const eventName of ["load","error"]) {
+  document.addEventListener(eventName,event=>{
+    if(event.target instanceof HTMLImageElement && event.target.matches(".team-mark img,.photo img")) {
+      event.target.classList.toggle("loaded",eventName==="load");
+    }
+  },true);
+}
+
 const fmtDay = new Intl.DateTimeFormat("es-ES",{dateStyle:"long",timeZone:"Europe/Madrid"});
 const fmtShort = new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeZone:"Europe/Madrid"});
 const fmtTime = new Intl.DateTimeFormat("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
@@ -155,14 +164,20 @@ function scoreboard(match,detailed=false) {
   const club={name:"Sevilla FC", logo:crest};
   const rival={name:match.rival, logo:match.rivalLogo};
   const [left,right]=match.home ? [club,rival] : [rival,club];
-  const badge=team=>`<div class="score-team">${safeUrl(team.logo) ? `<img src="${safeUrl(team.logo)}" alt="" width="58" height="58">` : ""}<span>${escape(team.name)}</span></div>`;
+  const badge=team=>{
+    const logo=team.logo===crest ? escape(crest) : safeUrl(team.logo);
+    return `<div class="score-team"><span class="team-mark"><span class="mark-fallback" aria-hidden="true">${escape(team.name.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase())}</span>${logo ? `<img src="${logo}" alt="" width="58" height="58">` : ""}</span><span>${escape(team.name)}</span></div>`;
+  };
   const showScore=["final","live"].includes(match.status) && knownScore(match);
   const title=detailed ? `<h1>${escape(fixtureName(match))}</h1>` : "";
   const tv=match.broadcasts?.length ? ` · ${escape(match.broadcasts.join(", "))}` : "";
+  const center=showScore ? `<strong class="score-number">${scoreText(match)}</strong>` :
+    `<strong class="kickoff-time${match.timed ? "" : " pending"}">${escape(match.status==="scheduled" ? timed(match) : shortTitle(match))}</strong>`;
+  const status=[match.status==="scheduled" ? "" : shortTitle(match),match.venue].filter(Boolean).map(escape).join(" · ");
   return `<div class="scoreboard">${title}
-  <p class="meta">${escape(match.competition)} · ${escape(dateText(match,true))}</p>
-  <div class="score-line">${badge(left)}<strong class="score-number">${showScore ? scoreText(match) : "–"}</strong>${badge(right)}</div>
-  <p class="${match.status==="live" ? "live" : "meta"}">${escape(shortTitle(match))}${match.venue ? " · " + escape(match.venue) : ""}${tv}</p>
+  <p class="match-context">${escape(match.competition)} <span aria-hidden="true">/</span> ${escape(dateText(match,true))}</p>
+  <div class="score-line">${badge(left)}${center}${badge(right)}</div>
+  ${status || tv ? `<p class="${match.status==="live" ? "live" : "meta"}">${status}${tv}</p>` : ""}
   ${match.status === "scheduled" ? countdown(match) : ""}
   </div>`;
 }
@@ -171,7 +186,8 @@ function renderHome() {
   if(!raw) { $("#match-home").innerHTML='<h2>Modo Partido</h2><p>No hay partidos disponibles.</p><a href="https://sevillafc.es/equipos/primer-equipo">Consultar al club ↗</a>'; return; }
   const match=combined(raw), last=latestPast();
   const cta = match.status==="final" ? "Resultado y votación" : match.status==="live" ? "Seguir el partido" : "Ver próximo partido";
-  $("#match-home").innerHTML=`<h2>Modo Partido</h2>${scoreboard(match)}
+  const current={live:"En directo",final:"Último partido",scheduled:"Próximo partido",postponed:"Aplazado",cancelled:"Cancelado"}[match.status];
+  $("#match-home").innerHTML=`<div class="match-heading"><h2>Modo Partido</h2><span class="match-state${match.status==="live" ? " is-live" : ""}">${escape(current)}</span></div>${scoreboard(match)}
     <div class="actions"><a class="button" href="${matchLink(match)}">${cta}</a>
     ${match.status==="scheduled" && match.timed ? '<a class="button secondary" href="#porra">Hacer mi porra</a>' : ""}</div>
     ${last && last.id!==match.id ? `<p class="last-match meta">Último resultado · <a href="${matchLink(last)}">${escape(fixtureName(last))} · ${scoreText(last)}</a></p>` : ""}
@@ -194,25 +210,29 @@ $("#competition").addEventListener("change",e=>{state.competition=e.target.value
 function renderRoster() {
   if(!state.roster?.groups) return;
   const date = state.roster.checked ? fmtShort.format(new Date(state.roster.checked)) : "sin fecha";
-  $("#roster-status").innerHTML=`Datos consultados el ${escape(date)} en la <a href="${OFFICIAL}" target="_blank" rel="noopener">web oficial del Sevilla FC ↗</a>.`;
+  $("#roster-status").innerHTML=`Datos consultados el ${escape(date)} en la <a href="${OFFICIAL}" target="_blank" rel="noopener">web oficial del Sevilla FC ${arrow}</a>.`;
   $("#roster").innerHTML=state.roster.groups.map((group,i)=>`<section aria-labelledby="group-${i}">
     <h2 id="group-${i}">${escape(group.title)}</h2><div class="players">${group.people.map(person=>`<article class="photo-card">
     <div class="photo">${person.photo ? `<img loading="lazy" decoding="async" src="${safeUrl(person.photo)}" alt="" width="230" height="160">`:""}
     ${i<4 && Number(person.number)>0 ? `<span class="number">${escape(person.number)}</span>` : ""}</div>
     <div class="info"><strong>${escape(person.name)}</strong>${i===4 ? `<small>${escape(person.role)}</small>` : ""}
-    ${person.profile ? `<a href="${safeUrl(person.profile)}" target="_blank" rel="noopener" aria-label="Ver ficha oficial de ${escape(person.name)}">Ver ficha oficial ↗</a>` : ""}</div></article>`).join("")}</div></section>`).join("");
+    ${person.profile ? `<a href="${safeUrl(person.profile)}" target="_blank" rel="noopener" aria-label="Ver ficha oficial de ${escape(person.name)}">Ver ficha oficial ${arrow}</a>` : ""}</div></article>`).join("")}</div></section>`).join("");
 }
 function renderArchive() {
   const today=new Intl.DateTimeFormat("en-CA",{month:"2-digit",day:"2-digit",timeZone:"Europe/Madrid"}).formatToParts(new Date());
   const month=today.find(p=>p.type==="month").value, day=today.find(p=>p.type==="day").value;
   const featured=archive.find(item=>item.date?.endsWith(month+"-"+day)) ?? archive[Math.floor(Date.now()/604800000)%archive.length];
   const tile=item=>`<article class="panel"><p class="meta">${escape(item.category)}${item.date ? " · "+dateText(item,true) : ""}</p><h2><a href="#historia/${item.id}">${escape(item.title)}</a></h2><p>${escape(item.text[0])}</p></article>`;
-  $("#home-archive").innerHTML=tile(featured);
+  $("#home-archive").innerHTML=`<article class="feature"><p class="feature-section"><a href="#archivo">Archivo de Nervión ${arrow}</a></p>
+  <p class="feature-date">${escape(featured.category)}${featured.date ? " · "+dateText(featured,true) : ""}</p>
+  <h2><a href="#historia/${featured.id}">${escape(featured.title)}</a></h2>
+  <p class="feature-summary">${escape(featured.text[0])}</p>
+  <a class="feature-link" href="#historia/${featured.id}">Leer la historia ${arrow}</a></article>`;
   $("#archive-list").innerHTML=`<div class="archive-list">${archive.map(tile).join("")}</div>`;
 }
 function renderStory(id) {
   const item=archive.find(story=>story.id===id);
-  $("#story").innerHTML=item ? `<p class="meta">${escape(item.category)}${item.date ? " · "+dateText(item) : ""}</p><h1>${escape(item.title)}</h1>${item.text.map(p=>`<p>${escape(p)}</p>`).join("")}<a href="${safeUrl(item.source)}" target="_blank" rel="noopener">Historia y palmarés del club ↗</a>` : "<h1>Historia no disponible</h1>";
+  $("#story").innerHTML=item ? `<p class="meta">${escape(item.category)}${item.date ? " · "+dateText(item) : ""}</p><h1>${escape(item.title)}</h1>${item.text.map(p=>`<p>${escape(p)}</p>`).join("")}<a href="${safeUrl(item.source)}" target="_blank" rel="noopener">Historia y palmarés del club ${arrow}</a>` : "<h1>Historia no disponible</h1>";
 }
 function votePanel(match,participation) {
   if(match.status!=="final")return "";
@@ -252,7 +272,7 @@ function renderDetail(id) {
   $("#detail").innerHTML=`<section class="panel match-panel">${scoreboard(match,true)}
    ${entry?.stale ? '<p class="meta">La ficha muestra los últimos datos disponibles.</p>' : ""}
    <div class="actions">${match.status==="scheduled" && match.timed ? `<button class="button" data-calendar="${match.id}">Guardar en mi calendario</button><a class="button secondary" href="#porra/${match.id}">Hacer mi porra</a>` : ""}
-   ${match.status==="final" ? `<a class="button secondary" href="https://sevillafc.es/actualidad" target="_blank" rel="noopener">Crónicas y vídeos del club ↗</a>` : ""}</div></section>
+   ${match.status==="final" ? `<a class="button secondary" href="https://sevillafc.es/actualidad" target="_blank" rel="noopener">Crónicas y vídeos del club ${arrow}</a>` : ""}</div></section>
    ${votePanel(match,entry?.participation)}${timeline}${lineups(match)}`;
 }
 function saveCalendar(id) {
@@ -292,7 +312,7 @@ function renderPorra(id) {
   $("#predictions").innerHTML=`${pickPanel(match)}
     <section class="panel"><h2>Puntuación</h2><p>5 puntos por el resultado exacto, o 2 por acertar victoria, empate o derrota. El primer goleador sevillista suma 2 puntos más. En eliminatorias cuentan los 90 minutos y el descuento.</p></section>
     ${state.server ? '<div class="archive-list"><section class="panel"><h2>Clasificación de temporada</h2><div id="ranking-season">Cargando…</div></section><section class="panel"><h2>Clasificación de la jornada</h2><div id="ranking-match">Cargando…</div></section></div>' : ""}
-    ${past && past.id!==match?.id ? `<a href="#porra/${past.id}">Ver la última jornada resuelta ↗</a>` : ""}`;
+    ${past && past.id!==match?.id ? `<a href="#porra/${past.id}">Ver la última jornada resuelta ${arrow}</a>` : ""}`;
   if(state.server) {
     void showRanking("ranking-season","ranking");
     void showRanking("ranking-match",`ranking/${match?.status==="final" ? match.id : past?.id ?? ""}`);

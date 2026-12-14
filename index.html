@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#161315">
+  <meta name="theme-color" content="#141414">
   <meta name="description" content="Sigue cada partido del Sevilla FC, consulta la plantilla y participa en la Porra de Nervión.">
   <title>Nunca Te Rindas · Sevilla FC</title>
   <link rel="icon" href="assets/original-3.png">
@@ -13,25 +13,30 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="#inicio"><span class="badge" aria-hidden="true">NTR</span><span>Nunca Te <b>Rindas</b></span></a>
+      <a class="brand" href="#inicio"><img src="assets/original-3.png" width="31" height="37" alt=""><span>Nunca Te Rindas</span></a>
       <nav aria-label="Principal">
         <a href="#inicio">Inicio</a><a href="#calendario">Calendario</a><a href="#plantilla">Plantilla</a>
         <a href="#porra">Porra</a><a href="#archivo">Archivo</a><a href="#mi-sevilla">Mi Sevilla</a>
       </nav>
-      <button class="icon" id="sound" type="button" aria-label="Activar sonido de las celebraciones" aria-pressed="false">♪</button>
+      <button class="icon" id="sound" type="button" aria-label="Activar sonido de las celebraciones" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M15.5 9a4 4 0 0 1 0 6m2.8-8.8a8 8 0 0 1 0 11.6"/></svg>
+      </button>
     </div>
   </header>
   <main class="wrap" id="contenido">
     <section id="inicio" class="view">
       <div class="hero">
-        <div class="hero-copy"><h1>Nunca Te <em>Rindas</em></h1><p>El Sevilla, partido a partido.</p></div>
-        <img class="crest" src="assets/original-3.png" alt="Escudo del Sevilla FC" width="145" height="145">
+        <div class="hero-copy"><h1>Nunca Te<br><em>Rindas.</em></h1><p>El Sevilla, partido a partido.</p><a class="button hero-link" href="#calendario">Ver calendario <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
-      <div class="start-grid">
-        <section class="panel match-panel" aria-label="Modo Partido"><div id="match-home"><p>Cargando partidos…</p></div></section>
-        <aside class="panel news"><h2>Actualidad</h2><a href="https://sevillafc.es/" target="_blank" rel="noopener">Noticias del Sevilla FC ↗</a><a href="https://news.google.com/search?q=Sevilla%20FC&amp;hl=es&amp;gl=ES&amp;ceid=ES%3Aes" target="_blank" rel="noopener">Más titulares ↗</a><h2>Zona de juegos</h2><button class="button secondary" id="open-quiz">Reto Sevillista</button></aside>
+      <div class="start-grid home-grid">
+        <section class="panel match-panel" aria-label="Modo Partido"><div id="match-home"><h2>Modo Partido</h2><p>Cargando partidos…</p></div></section>
+        <div id="home-archive"></div>
       </div>
-      <div id="home-archive"></div>
+      <aside class="home-shortcuts" aria-label="Actualidad y juegos">
+        <a href="https://sevillafc.es/" target="_blank" rel="noopener"><span><strong>Noticias del Sevilla FC</strong><small>Convocatorias, comunicados y crónicas</small></span><span class="arrow" aria-hidden="true"></span></a>
+        <a href="https://news.google.com/search?q=Sevilla%20FC&amp;hl=es&amp;gl=ES&amp;ceid=ES%3Aes" target="_blank" rel="noopener"><span><strong>Más titulares</strong><small>Actualidad sevillista en la prensa</small></span><span class="arrow" aria-hidden="true"></span></a>
+        <button id="open-quiz"><span><strong>Reto Sevillista</strong><small>Tres preguntas sobre el club</small></span><span class="arrow forward" aria-hidden="true"></span></button>
+      </aside>
     </section>
     <section id="calendario" class="view" hidden>
       <h1>Calendario</h1>
